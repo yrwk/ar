@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="남산타워가 있던 자리에, 탑이 섰다.">
+<title>아르카 등반 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 롤플 카드의 세계관 화보 사이트, 영화 포스터처럼 어둡고 묵직하게
+   IDEA 탑의 등반 기록 열람실. 구역과 인물마다 한 장의 그림이 문이 되고, 누르면 그 기록 페이지로 들어감
+   PICTURE 첫 화면 전체를 덮는 최전선 무한 서고 배경, 이어서 구역 그림 갤러리와 인물 초상
+   COLOUR #0b0e14 밤 바탕, 밝은 잉크, 시스템 블루 #5aa9ff, 구역마다 고유색 포인트
+   TYPE Nanum Myeongjo 800 제목 + Noto Sans KR 본문
+   LAYOUT 노트북: 전면 배경 위 왼쪽 아래 제목과 수치. 폰: 같은 구도, 수치는 2열 */
+:root{color-scheme:dark;--bg:#0b0e14;--bg2:#11161f;--ink:#eceff4;--mute:#a3adbd;--line:#262f40;--sys:#5aa9ff;--warn:#ff6b5a;--gold:#e6c46a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,6vw,96px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(#0b0e14e6,#0b0e1400)}
+nav .wrap{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding-block:14px}
+nav .logo{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:22px;margin-right:auto}
+nav a{font-size:15px;color:#dfe4ec;padding:6px 0}
+nav a:hover{color:#fff}
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-items:end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0e1466 0%,#0b0e1400 30%,#0b0e14cc 72%,#0b0e14 100%),linear-gradient(90deg,#0b0e14b3 0%,#0b0e1400 60%)}
+.hero .in{position:relative;z-index:1;padding-block:120px 56px}
+.sys{display:inline-block;border:1px solid var(--sys);color:var(--sys);background:#0b0e14a6;padding:6px 12px;font-size:14px;margin-bottom:20px}
+.hero h1{font-size:clamp(44px,7vw,88px);max-width:12em;margin-bottom:18px;text-shadow:0 2px 24px #0008}
+.hero p{max-width:560px;color:#d6dce6;font-size:18px;margin:0 0 32px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;border-top:1px solid #ffffff33}
+.nums div{padding:14px 16px 0 0}
+.nums strong{display:block;font-family:"Nanum Myeongjo",serif;font-size:clamp(28px,3.4vw,40px);line-height:1.1;white-space:nowrap}
+.nums span{font-size:14px;color:var(--mute)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
+.sec-h h2{font-size:clamp(32px,4.4vw,52px)}
+.sec-h p{color:var(--mute);margin:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.three>div{background:var(--bg);padding:24px}
+.three h3{font-size:22px;margin-bottom:10px}
+.three p{color:var(--mute);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{border:1px solid var(--line);padding:2px 10px;font-size:14px}
+.kv{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:4px 12px;margin-top:12px;font-size:15px}
+.kv b{font-weight:500}.kv span{color:var(--mute)}
+.rules{position:relative;overflow:hidden}
+.rules>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.rules::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),#0b0e14b3 30%,#0b0e14b3 70%,var(--bg))}
+.rules .wrap{position:relative}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rc{background:#0b0e14d9;border:1px solid var(--line);padding:22px;backdrop-filter:blur(4px)}
+.rc h3{font-size:21px;margin-bottom:8px}
+.rc p{margin:0;color:var(--mute)}
+.rc.hot{border-color:#ff6b5a88}.rc.hot h3{color:var(--warn)}
+.rc.wide{grid-column:span 2}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.bar i{height:12px;background:var(--sys)}
+.bar em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+.zc.last{grid-column:span 2;aspect-ratio:auto}
+.zc{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg2)}
+.zc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.zc:hover img{transform:scale(1.05)}
+.zc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0e1400 40%,#0b0e14e6)}
+.zc .t{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.zc .t small{display:block;color:#d6dce6;font-size:14px}
+.zc .t h3{font-size:24px}
+.zc .tag{position:absolute;top:12px;left:12px;z-index:1}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;background:#0b0e14cc;border:1px solid #ffffff44;white-space:nowrap}
+.tag.on{border-color:var(--sys);color:var(--sys)}.tag.done{border-color:#62c27e;color:#62c27e}
+.zc.first{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.zc.first .t h3{font-size:clamp(28px,3.4vw,40px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs button{font:inherit;font-size:15px;background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pc{display:block;background:var(--bg2)}
+.pc .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .5s}
+.pc:hover .ph img{transform:scale(1.04)}
+.mono{position:absolute;inset:0;display:grid;place-items:center;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:72px;color:#0b0e14cc}
+.pc .ph .gr{position:absolute;top:10px;right:10px}
+.gr{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:20px;min-width:38px;text-align:center;padding:2px 8px;background:#0b0e14cc;border:1px solid #ffffff44;white-space:nowrap}
+.gr.s{color:var(--gold);border-color:var(--gold)}
+.gr.x{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:500;padding:5px 8px}
+.pc .info{padding:12px 14px 16px;border-top:3px solid var(--fc)}
+.pc h3{font-size:22px}
+.pc small{display:block;color:var(--mute);font-size:14px}
+.dhero{position:relative;min-height:min(78svh,720px);display:grid;align-items:end;overflow:hidden;background:var(--bg2)}
+.dhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0e1480,#0b0e1400 30%,#0b0e14d9 78%,var(--bg))}
+.dhero .in{position:relative;z-index:1;padding-block:120px 40px}
+.dhero h1{font-size:clamp(44px,7vw,84px);margin:8px 0 12px}
+.dhero .sub{color:#d6dce6;font-size:17px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.back{display:inline-block;color:var(--mute);font-size:15px;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+.mobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.mobs div{background:var(--bg);padding:16px 18px}
+.mobs b{display:block;font-size:18px;font-weight:700;margin-bottom:4px}
+.mobs span{color:var(--mute);font-size:15px}
+.boss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.boss div{border:1px solid var(--line);padding:22px;background:var(--bg2)}
+.boss small{color:var(--gold);font-size:14px}
+.boss .g small{color:var(--warn)}
+.boss h3{font-size:clamp(26px,3vw,34px);margin:4px 0 8px}
+.boss p{margin:0;color:var(--mute)}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.pager a{border:1px solid var(--line);padding:16px 18px;display:block}
+.pager a:hover{border-color:var(--mute)}
+.pager small{display:block;color:var(--mute);font-size:14px}
+.pager strong{font-family:"Nanum Myeongjo",serif;font-size:22px}
+.pager .nx{text-align:right}
+.prof{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.prof dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--line)}
+.prof dt,.prof dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.prof dt{color:var(--mute);font-size:15px}
+.prof .txt p{margin:0 0 18px;font-size:17px}
+.prof .txt h3{font-size:20px;margin:0 0 8px;color:var(--sys)}
+.quote{border-left:3px solid var(--fc);padding:4px 0 4px 16px;color:#d6dce6}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:28px}
+@media(max-width:900px){.three,.rgrid{grid-template-columns:minmax(0,1fr)}.rc.wide{grid-column:auto}.zg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{grid-template-columns:repeat(3,minmax(0,1fr))}.mobs{grid-template-columns:repeat(2,minmax(0,1fr))}.sec-h{grid-template-columns:minmax(0,1fr)}.prof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.zg{grid-template-columns:minmax(0,1fr)}.zc.first,.zc.last{grid-column:auto;grid-row:auto;aspect-ratio:16/10}.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.mobs,.boss,.pager{grid-template-columns:minmax(0,1fr)}.pc h3{font-size:19px}nav .logo{width:100%}nav .wrap{gap:2px 16px}.hero p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.rumor{font-family:"Nanum Myeongjo",serif;font-size:clamp(26px,3.4vw,40px);line-height:1.35;max-width:22em;margin:0 0 18px}
+.nore{color:var(--mute);font-size:16px;margin:0}
+.fdesc{color:var(--mute);margin:-4px 0 20px;min-height:1.6em}
+.pc .epi{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.lead2{color:var(--mute);margin:-20px 0 28px}
+.prof2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.prof2 .q{font-family:"Nanum Myeongjo",serif;font-size:clamp(24px,2.6vw,32px);line-height:1.4;margin:0 0 28px;border-left:3px solid var(--fc);padding-left:18px}
+.prof2 .tease p{font-size:18px;line-height:1.8;margin:0 0 16px}
+.prof2 aside{border-top:1px solid var(--line);padding-top:16px;color:var(--mute)}
+.prof2 aside h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+.prof2 aside p{margin:0 0 20px}
+@media(max-width:900px){.prof2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<nav class="pad"><div class="wrap"><a class="logo" href="#top">아르카</a><a href="#world">세계</a><a href="#rules">수칙</a><a href="#zones">탑</a><a href="#people">사람들</a></div></nav>
+
+<main id="home">
+  <header class="hero pad" id="top">
+    <img src="https://raw.githubusercontent.com/yrwk/ar/refs/heads/main/무한서고_기본.png" alt="">
+    <div class="in wrap" style="width:100%">
+      <div class="sys">『탑 「아르카」가 출현했습니다.』</div>
+      <h1>남산타워가 있던 자리에,<br>탑이 섰다.</h1>
+      <p>작년 봄, 휴대폰마다 재난 문자가 울렸다. 고개를 들었을 땐 남산 위로 끝이 보이지 않는 탑이 솟아 있었고, 모두의 눈앞에 같은 문장이 떠 있었다. 1년이 지난 지금 한국 등반자들은 19층, 책이 날아다니는 서고에서 발이 묶여 있다.</p>
+      <div class="nums">
+        <div><strong>1년</strong><span>탑이 선 지</span></div>
+        <div><strong>19층</strong><span>한국 최전선</span></div>
+        <div><strong>한 달</strong><span>탑이 기다려 주는 시간</span></div>
+        <div><strong>?층</strong><span>아무도 모르는 꼭대기</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="band pad" id="world"><div class="wrap">
+    <div class="sec-h"><h2>출근길 창밖에 탑이 보인다</h2><p>사람들은 생각보다 빨리 익숙해졌다. 탑이 왜 생겼는지는 아직 아무도 모른다. 요즘은 그걸 궁금해하는 사람도 별로 없다.</p></div>
+    <div class="three">
+      <div><h3>어느 날, 눈앞에 창이 뜬다</h3><p>각성에는 순서도 자격도 없다. 편의점 야간 알바가 랭커가 되기도 하고, 하룻밤 새 머리색이 바뀌어 출근하는 사람도 있다. 상태창은 아무것도 묻지 않는다. 검을 쥐여 줘 놓고 손끝에서 불꽃이 튀게 만들기도 한다. 왜냐고 따져 봤자 대답은 없다.</p></div>
+      <div><h3>서른 번째 레벨</h3><p>레벨 30이 되면 상태창이 한 번 더 제멋대로 군다. 그동안 걸어온 길을 들여다보고, 새 이름을 붙인다. 그 이름이 마음에 드는 사람은 많지 않다. 그 뒤 협회에서 받는 알파벳 하나가, 남은 인생의 몸값을 정한다.</p></div>
+      <div><h3>탑 바깥의 세상</h3><p>마석 시세가 저녁 뉴스 첫 꼭지를 차지하고, 랭커의 공략 방송은 웬만한 예능보다 시청자가 많다. 익명 게시판에는 오늘도 랭커 품평 글이 올라온다. 그리고 뉴스 끝자락에는 어김없이 각성자가 저지른 사건이 붙는다.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band pad rules" id="rules"><img src="https://raw.githubusercontent.com/yrwk/ar/refs/heads/main/잿빛화산대_기본.png" alt=""><div class="wrap">
+    <div class="sec-h"><h2>협회가 신입에게 꼭 하는 말</h2><p>등록 창구 직원은 하루에도 수십 번 같은 얘기를 한다. 듣는 사람 대부분은 흘려듣는다. 그리고 그중 몇은 돌아오지 않는다.</p></div>
+    <div class="rgrid">
+      <div class="rc hot"><h3>안에서 죽으면, 진짜 죽는다</h3><p>게임처럼 보여도 게임이 아니다. 쓰러지면 그걸로 끝이다.</p></div>
+      <div class="rc hot"><h3>최전선을 오래 비워 두지 마라</h3><p>탑에도 인내심이 있다. 딱 한 달. 그보다 오래 같은 층에서 머뭇거리면, 탑이 먼저 내려온다.</p></div>
+      <div class="rc"><h3>들어가면 쉽게 못 나온다</h3><p>문은 시련을 끝낸 사람에게만 다시 열린다. 안에서 흐른 시간은 바깥에서도 그대로 흐른다. 집에 연락은 해 두는 게 좋다.</p></div>
+      <div class="rc wide"><h3>혼자 들어가지 마라</h3><p>함께 들어가는 사람이 많을수록 탑도 그만큼 독해진다. 그래도 살아서 돌아오는 건 대개 여럿이 들어간 쪽이다. 입구에서는 문 세 개가 열린다. 맨 오른쪽 문을 고르는 사람은 대개 돈이 급하거나, 제정신이 아니다.</p></div>
+      <div class="rc"><h3>다섯 번째 층을 조심해라</h3><p>다섯 층마다 무언가 기다리고, 열 번째 층에는 문지기가 있다. 그 문을 넘으면 하늘부터 바뀐다. 1층 광장 전광판 맨 위에 누구 이름이 있는지는, 직접 가서 보면 안다.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band pad" id="zones"><div class="wrap">
+    <div class="sec-h"><h2>열 개의 세계</h2><p>10층을 넘을 때마다 전혀 다른 곳이 나온다. 어떤 곳에는 사람이 산다. 자기가 어디에 사는지도 모른 채.</p></div>
+    <div class="zg" id="zg"></div>
+  </div></section>
+
+  <section class="band pad" id="people" style="background:var(--bg2)"><div class="wrap">
+    <div class="sec-h"><h2>누가 탑을 오르는가</h2><p>등반자 수가 곧 국력인 시대. 길드는 기업이 됐고, 협회는 그 사이에서 겨우 고삐를 쥐고 있다. 그 바깥에는 어디에도 속하지 않은 사람들과, 사람을 노리는 사람들이 있다.</p></div>
+    <div class="tabs" id="tabs"></div>
+    <p class="fdesc" id="fdesc"></p>
+    <div class="pg" id="pg"></div>
+  </div></section>
+</main>
+
+<main id="detail" hidden></main>
+
+<footer class="pad"><div class="wrap"><span>아르카</span><span>등장인물은 모두 성인입니다</span></div></footer>
+
+<script>
+{
+const Z=[
+{n:"푸른 평원",i:"푸른평원",f:"1~10층",v:1,st:"done",d:"바람이 풀을 눕히는 소리밖에 들리지 않는다. 처음 들어온 사람은 대부분 여기가 탑 안이라는 걸 잊는다. 언덕 너머에는 사람 사는 마을이 있고, 그 사람들은 등반자를 먼 나라에서 온 여행자쯤으로 여긴다.",m:[["뿔토끼","귀엽다고 다가간 신입이 제일 먼저 실려 나온다. 한 마리가 보이면 근처에 열 마리가 있다."],["초원 멧돼지","옆으로 비키면 된다. 문제는 그걸 알면서도 다들 못 비킨다는 거다."],["초원 슬라임","하나는 우습다. 다섯이 모여 하나가 되면 얘기가 달라진다."],["고블린","혼자 다니는 걸 본 사람이 없다."],["늑대","울음소리가 들렸을 땐 이미 둘러싸여 있다."]],b:["5층","들소 우두머리","땅이 울리기 시작하면 무리가 온다는 뜻이다. 맨 앞의 흉터투성이 놈만 쓰러뜨리면 된다고들 하는데, 그게 쉬웠으면 다들 진작 그렇게 했을 거다."],g:["10층","언덕 거인","10층에 도착한 등반자들은 한동안 언덕만 보인다고 투덜댄다. 그 언덕이 일어나기 전까지는."]},
+{n:"무한 서고",i:"무한서고",f:"11~20층",st:"on",d:"천장도 바닥도 책장이다. 책이 새처럼 날아다니고, 어딘가에서 늘 종이 타는 냄새가 난다. 한국 등반자들은 지금 이곳에서 멈춰 있다.",m:[["망령","횃불을 든 사서. 조용히 하라는 말 대신 불을 지른다."],["날개 책","책장이 넘어가는 소리가 나면 고개를 숙여라."],["잉크 그림자","바닥에 번진 얼룩은 밟지 않는 게 좋다."],["미믹","서고에 보물상자가 있을 리 없다. 다들 알면서 또 연다."]],b:["15층","금서","쇠사슬로 묶어 둔 데는 이유가 있었다. 첫 장을 펼친 등반자는 아직도 그날 들은 목소리를 꿈에서 듣는다고 한다."],g:["20층","???","아직 아무도 그 문을 열지 못했다. 19층 끝에서 귀를 기울이면, 문 너머에서 종이 수천 장이 한꺼번에 날리는 소리가 들린다."]},
+{n:"거목 숲",i:"거목숲",f:"21~30층",r:"하늘에서 나무가 떨어진다."},
+{n:"소금 바다",i:"소금바다",f:"31~40층",r:"섬이 움직인다."},
+{n:"빙하 협곡",i:"빙하협곡",f:"41~50층",r:"눈보라 속에서 끊어진 족쇄가 끌리는 소리가 들린다."},
+{n:"잿빛 화산대",i:"잿빛화산대",f:"51~60층",r:"불새는 죽지 않는다. 몇 번을 쓰러뜨려도."},
+{n:"유리 미궁",i:"유리미궁",f:"61~70층",r:"거울에 비친 당신이, 당신보다 강하다."},
+{n:"뼈의 평원",i:"뼈의평원",f:"71~80층",r:"평원 한가운데의 해골은 죽은 게 아니다. 자고 있을 뿐이다."},
+{n:"꿈의 경계",i:"꿈의경계",f:"81~90층",r:"그것이 세 번째 눈을 뜨기 전에, 깨어나라."},
+{n:"폐허 왕도",i:"폐허왕도",f:"91~99층",r:"왕은 없다. 왕을 대신하는 자가 있을 뿐."},
+{n:"빈 왕좌",i:"빈왕좌",f:"100층",r:"주인 없는 자리. 아직은."}
+];
+const F=[["화랑","#5aa9ff"],["야화","#ff7fb0"],["천칭","#e6c46a"],["협회","#b8c2d6"],["무소속","#8fd3ef"],["적대","#ff6b5a"]];
+const FD={"화랑":"국내 1위. 그런데 정작 길드장은 1위에 별 관심이 없어 보인다.","야화":"탑 공략을 생중계하는 길드. 카메라가 꺼진 뒤의 모습은 아무도 모른다.","천칭":"탑에서 나온 것에는 전부 가격표가 붙는다. 사람도 예외는 아니다.","협회":"등급을 매기고 문을 지키는 곳. 회장실 안쪽 방에 뭐가 걸려 있는지 아는 사람은 많지 않다.","무소속":"어디에도 묶이지 않은 사람들. 이유를 물으면 다들 다른 대답을 한다.","적대":"탑 안에서 사람을 죽이는 게 몬스터만은 아니다."};
+const RAW="https://raw.githubusercontent.com/yrwk/ar/refs/heads/main/";
+const C=[
+{f:"화랑",n:"주예담",r:"길드장",j:"검사",g:"B",e:"사퇴서를 품은 길드장",q:"저 대신… 길드장 좀 해주실래요?",t:["등급표에는 B라고 적혀 있다. 그녀가 칼을 뽑는 걸 본 사람들은 그 글자를 믿지 않는다.","국내 1위 길드의 수장이면서, 코트 안주머니에 늘 같은 봉투를 넣고 다닌다. 겉면에 삐뚤빼뚤하게 적힌 글자는 '사퇴서'. 오늘도 그걸 받아 줄 사람을 찾고 있다."],l:"크라운 브레이드로 묶은 긴 흑발, 졸린 듯한 푸른 눈. 남색 롱코트는 늘 반쯤 열려 있고, 허리에는 장검."},
+{f:"화랑",n:"민새벽",r:"돌격조장",j:"뇌전술사",g:"A",e:"말보다 번개가 먼저",q:"뭘 봐. 덤빌 거면 빨리 덤비든가.",t:["시비가 붙으면 말보다 번개가 먼저 튄다. 화랑에서 가장 먼저 뛰어들고, 가장 늦게 물러난다.","그런 그녀를 단번에 조용하게 만드는 방법이 하나 있다는데, 아는 사람들은 웃기만 하고 알려 주지 않는다."],l:"노랑과 하늘색이 반씩 섞인 짧은 머리, 웃을 때 드러나는 송곳니. 짧은 바람막이 위로 전술 하네스를 걸쳤다."},
+{f:"화랑",n:"권도한",r:"작전 참모",j:"오퍼레이터",g:"B",e:"통신기 너머의 목소리",q:"길드장님, 오늘 회의 있다고 세 번 말씀드렸는데요.",t:["현장에 나서지 않고 화랑을 움직인다. 프로게이머 시절의 닉네임이 아직도 커뮤니티에서 회자된다.","통신이 끊기면 그는 화랑에서 가장 바쁜 사람이 된다. 이유는 길드장을 한 번만 보면 안다."],l:"짧게 친 투블럭 흑발에 지워지지 않는 다크서클, 반무테 안경. 목에는 늘 헤드셋이, 손에는 늘 에너지 드링크가 있다."},
+{f:"야화",n:"모아린",r:"길드장",j:"스포트라이트 버퍼",g:"A",e:"데뷔하지 못한 여왕",q:"카메라 앞에 서 볼래? 제일 예쁘게 찍어 줄게.",t:["엔터 회사 이사이자 야화의 길드장. 원하는 건 언제나 여유롭게 웃으면서 손에 넣는다.","그녀의 연습생 시절 사진은 인터넷 어디에도 없다. 지운 건지, 처음부터 없었던 건지. 무대에 서지 못했던 사람이 지금은 탑 위에 무대를 세우고 있다."],l:"와인색 웨이브 단발, 눈 밑의 눈물점. 실내에서도 벗지 않는 선글라스와 넉넉한 수트."},
+{f:"야화",n:"설유나",r:"간판 스트리머",j:"트릭 슈터",g:"A",e:"모두의 여동생",q:"여러분~ 오늘도 유나랑 같이 올라가요!",t:["구독자 수로는 따라올 사람이 없다. 방송 화면 속 그녀는 언제나 웃고 있다.","방송이 꺼지고 3초 뒤의 얼굴을 본 사람은 거의 없다. 본 사람들은 그 얘기를 잘 하지 않는다."],l:"분홍 트윈테일에 하트 헤어핀, 액션캠이 달린 짧은 테크 재킷. 권총 손잡이에도 하트가 새겨져 있다."},
+{f:"야화",n:"이예린",r:"촬영 감독",j:"바이오 힐러",g:"B",e:"늘 카메라 뒤에 있는 사람",q:"컷. 다시 갑니다.",t:["야화의 촬영 감독이자 전속 힐러. 감정이 없다는 말을 자주 듣는다.","그런 사람의 휴대폰 잠금화면 속 얼굴이 누구인지 안다면, 아마 생각이 달라질 것이다."],l:"한쪽 눈을 덮은 밝은 갈색 단발, 올리브색 후드 집업, 가슴에 고정한 카메라 하네스."},
+{f:"천칭",n:"어하빈",r:"길드장",j:"미다스",g:"A",e:"저울을 쥔 여자",q:"그건 얼마짜리 부탁이죠?",t:["사람 목숨에도 값을 매긴다는 말이 돈다. 틀린 말은 아니다.","그녀가 왜 그렇게까지 돈을 붙드는지 아는 사람은 없다. 퇴근길 어느 포장마차 앞에서 매번 걸음을 멈춘다는 것도."],l:"단정하게 틀어 올린 금발, 호박색 눈. 흰 쓰리피스 정장 깃에 금빛 저울 브로치."},
+{f:"천칭",n:"류시헌",r:"추심팀장",j:"체인 아츠",g:"A",e:"웃는 얼굴의 추심인",q:"작은 신세 하나 지셨네요. 적어 두겠습니다.",t:["천칭에 진 빚을 받으러 다닌다. 늘 웃고 있어서 눈동자 색을 아는 사람이 드물다.","그 색을 본 사람들은 대개 빚을 다 갚았다. 어떤 방식으로든."],l:"늘 감긴 실눈, 반묶음으로 넘긴 짙은 남색 장발, 외알 안경. 짙은 녹색 쓰리피스 허리춤에 두꺼운 장부, 소매 아래로 감긴 쇠사슬."},
+{f:"천칭",n:"선채윤",r:"감정 인턴",j:"마법사",g:"미측정",e:"천칭의 코",q:"어, 이거 가짜예요! …아, 죄송해요. 커피…",t:["하루에 한 번은 뭔가를 엎는 인턴. 그런데 천칭 감정실에서 그녀가 고개를 저은 물건은 한 번도 거래된 적이 없다.","그 앞에서는 거짓말을 하지 않는 게 좋다. 이유는 모르겠지만, 들킨다."],l:"연두색 곱슬머리에 주근깨, 작업용 오버롤, 이마에 얹은 돋보기 고글."},
+{f:"협회",n:"명수아",r:"협회장",j:"",g:"A",e:"살아서 돌아온 사람",q:"살아서 돌아오세요. 협회가 바라는 건 그것뿐이에요.",t:["무리하게 오르려는 길드를 끝까지 붙잡는 사람으로 유명하다. 3대 길드가 부딪칠 때마다 가운데 서는 것도 그녀다.","현역 시절 얘기는 하지 않는다. 같이 오르던 사람들 얘기는 더더욱. 술 두 잔이면 조금 새어 나온다는데, 끝까지 들은 사람은 없다. 그쯤이면 그녀가 울기 시작하니까."],l:"한쪽으로 땋아 내린 흑발, 안경, 단정한 검은 정장. 약지에 낡은 반지 하나."},
+{f:"무소속",n:"설지우",r:"솔로 랭커",j:"빙제",g:"S",e:"얼음 여왕",q:"가까이 오지 마세요. 다쳐요.",t:["어느 길드에도 들어가지 않았다. 화랑의 제안도 거절했다.","그녀가 지나간 자리에는 한여름에도 서리가 남는다. 차가운 게 아니라 겁이 나는 거라고 말하는 사람도 있다."],l:"허리까지 오는 백은발, 속눈썹에 앉은 서리, 하늘색 눈. 발목까지 덮는 흰 롱패딩."},
+{f:"무소속",n:"미타니 레나",r:"일본인 등반자",j:"카구라",g:"A",e:"웃으며 베는 무녀",q:"스미마센… 이거, 맵지 않아요?",t:["한국 음식이 좋아서 바다를 건너왔다고 한다. 평소엔 조용하고 깍듯하다.","칼이 칼집에서 반쯤 빠져나온 순간부터는 얘기가 다르다. 그녀와 같은 파티였던 사람들은 그때 들은 웃음소리를 잊지 못한다."],l:"방울 달린 붉은 끈으로 높이 묶은 보랏빛 포니테일, 붉은 눈매 화장, 머리 옆에 비스듬히 쓴 여우 가면. 고쳐 입은 무녀복, 자줏빛 칼날의 오오타치."},
+{f:"무소속",n:"강태율",r:"무소속 등반자",j:"신궁",g:"A",e:"금메달 궁수",q:"혼자 왔어? 파티 자리 하나 비는데.",t:["양궁 국가대표 금메달리스트. 각성한 뒤에도 활을 놓지 않았다.","처음 보는 사람에게도 거리낌 없이 말을 건다. 그가 쏘는 화살은 그보다 더 거리낌이 없다."],l:"짙은 갈색 투블럭, 날카로운 눈매. 국가대표 트레이닝 재킷에 암가드, 어깨에 멘 리커브 보우."},
+{f:"적대",n:"함연화",r:"「검은 손」 수장",j:"",g:"미등록",e:"우아한 악녀",q:"겁먹지 마세요. 일반인한테는 친절하거든요.",t:["본명보다 조직 이름이 먼저 알려진 여자. 「검은 손」이 손대지 않는 일은 거의 없다.","딱 하나 지키는 선이 있다는데, 그 선이 왜 거기 그어졌는지는 아무도 모른다."],l:"흑적색 긴 머리, 여우 같은 눈매, 붉은 입술. 검은 슬릿 드레스 위에 걸친 모피 롱코트, 손끝의 전자담배."},
+{f:"적대",n:"변시아",r:"등반자 사냥꾼",j:"",g:"말소",e:"장비를 뒤지는 여자",q:"……",t:["협회 명부에서 이름이 지워졌다. 탑 안에서 사라진 등반자들 근처에 그녀가 있었다는 목격담이 끊이지 않는다.","그녀는 빼앗은 장비를 하나하나 뒤집어 본다. 무언가를, 아니면 누군가를 찾는 것처럼."],l:"잿빛 울프컷, 방독 마스크 위로 보이는 금색 눈. 찢어진 후드 테크웨어."}
+];
+const fc=f=>F.find(x=>x[0]===f)[1];
+const tag=z=>z.st==='done'?'<span class="tag done">공략 완료</span>':z.st==='on'?'<span class="tag on">최전선</span>':'<span class="tag">미답</span>';
+const grc=g=>g==='S'?'gr s':g.length>1?'gr x':'gr';
+const pimg=c=>`${RAW}${c.n.replace(/ /g,'')}_기본.png`;
+const face=c=>`<div class="mono" style="background:linear-gradient(160deg,${fc(c.f)},#11161f)">${c.n[0]}</div><img src="${pimg(c)}" alt="${c.n}" loading="lazy" onerror="this.remove()">`;
+
+const ztag=z=>z.st==='done'?['done','공략 완료']:z.st==='on'?['on','최전선']:['','미답'];
+document.getElementById('zg').innerHTML=Z.map((z,i)=>{const t=ztag(z);return `<a class="zc${i===1?' first':i===Z.length-1?' last':''}" href="#zone-${i}"><img src="https://raw.githubusercontent.com/yrwk/ar/refs/heads/main/${z.i}_기본.png" alt="" loading="lazy"><span class="tag ${t[0]}">${t[1]}</span><div class="t"><small>${z.f}${z.v?' · 마을':''}</small><h3>${z.n}</h3></div></a>`}).join('');
+
+const tabs=document.getElementById('tabs'),pg=document.getElementById('pg'),fd=document.getElementById('fdesc');
+tabs.innerHTML=['전체',...F.map(f=>f[0])].map((t,i)=>`<button data-i="${i-1}" aria-selected="${i===0}">${t}</button>`).join('');
+const card=(c,k)=>`<a class="pc" href="#person-${k}" style="--fc:${fc(c.f)}"><div class="ph">${face(c)}<span class="${grc(c.g)}">${c.g}</span></div><div class="info"><small>${c.f}</small><h3>${c.n}</h3><span class="epi">${c.e}</span></div></a>`;
+const showP=i=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
+  fd.textContent=i<0?'':FD[F[i][0]];
+  pg.innerHTML=C.map((c,k)=>[c,k]).filter(([c])=>i<0||c.f===F[i][0]).map(([c,k])=>card(c,k)).join('');};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showP(+b.dataset.i);});
+showP(-1);
+
+const home=document.getElementById('home'),det=document.getElementById('detail');
+const zonePage=i=>{const z=Z[i],p=Z[i-1],n=Z[i+1];
+  const body=z.r?`<p class="rumor">${z.r}</p><p class="nore">이 층에 대한 공식 기록은 없다.</p>`:`<div class="sec-h"><h2>등반자들의 메모</h2><p>${z.st==='on'?'협회에 올라온 공략 보고서에서 옮겼다. 기록은 아직 끝나지 않았다.':'협회에 올라온 공략 보고서에서 옮겼다.'}</p></div><div class="mobs">${z.m.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div><div class="boss"><div><small>${z.b[0]}</small><h3>${z.b[1]}</h3><p>${z.b[2]}</p></div><div class="g"><small>${z.g[0]}</small><h3>${z.g[1]}</h3><p>${z.g[2]}</p></div></div>`;
+  return `<header class="dhero pad"><img src="https://raw.githubusercontent.com/yrwk/ar/refs/heads/main/${z.i}_기본.png" alt=""><div class="in wrap" style="width:100%"><a class="back" href="#zones">← 열 개의 세계</a><div class="sub"><span>${z.f}</span>${tag(z)}${z.v?'<span class="tag">마을</span>':''}</div><h1>${z.n}</h1>${z.d?`<p style="max-width:600px;color:#d6dce6;font-size:18px;margin:0">${z.d}</p>`:''}</div></header>
+  <section class="band pad"><div class="wrap">${body}
+  <div class="pager">${p?`<a href="#zone-${i-1}"><small>← 아래로</small><strong>${p.n}</strong></a>`:'<span></span>'}${n?`<a class="nx" href="#zone-${i+1}"><small>위로 →</small><strong>${n.n}</strong></a>`:''}</div></div></section>`;};
+const personPage=k=>{const c=C[k],col=fc(c.f),same=C.map((x,j)=>[x,j]).filter(([x,j])=>x.f===c.f&&j!==k);
+  return `<header class="dhero pad" style="--fc:${col}"><div class="mono" style="background:linear-gradient(160deg,${col},#0b0e14 70%);font-size:clamp(160px,30vw,320px);place-items:center end;padding-right:6vw;color:#ffffff14">${c.n[0]}</div><img src="${pimg(c)}" alt="${c.n}" style="object-position:50% 22%" onerror="this.remove()"><div class="in wrap" style="width:100%"><a class="back" href="#people">← 사람들</a><div class="sub"><span style="color:${col}">${c.f}</span><span>${c.r}</span>${c.j?`<span>${c.j}</span>`:''}<span class="${grc(c.g)}">${c.g}</span></div><h1>${c.n}</h1><p style="margin:0;color:#d6dce6;font-size:18px">${c.e}</p></div></header>
+  <section class="band pad" style="--fc:${col}"><div class="wrap prof2"><div class="tease"><p class="q">“${c.q}”</p>${c.t.map(x=>`<p>${x}</p>`).join('')}</div><aside><h3>첫인상</h3><p>${c.l}</p></aside></div>
+  <div class="wrap">${same.length?`<h2 style="font-size:28px;margin:56px 0 18px">함께 있는 사람들</h2><div class="pg">${same.map(([x,j])=>card(x,j)).join('')}</div>`:''}
+  <div class="pager">${k>0?`<a href="#person-${k-1}"><small>← 이전</small><strong>${C[k-1].n}</strong></a>`:'<span></span>'}${k<C.length-1?`<a class="nx" href="#person-${k+1}"><small>다음 →</small><strong>${C[k+1].n}</strong></a>`:''}</div></div></section>`;};
+const route=()=>{const h=location.hash.slice(1);let m;
+  if((m=h.match(/^zone-(\d+)$/))&&Z[+m[1]]){det.innerHTML=zonePage(+m[1]);home.hidden=true;det.hidden=false;scrollTo(0,0);return;}
+  if((m=h.match(/^person-(\d+)$/))&&C[+m[1]]){det.innerHTML=personPage(+m[1]);home.hidden=true;det.hidden=false;scrollTo(0,0);return;}
+  const was=home.hidden;det.hidden=true;home.hidden=false;
+  const el=h&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:was?'auto':'smooth'}));else if(was)scrollTo(0,0);};
+addEventListener('hashchange',route);route();
+}
+</script>
+
+</body>
+</html>
