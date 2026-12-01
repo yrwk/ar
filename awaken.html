@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>아르카 각성 판정</title>
+<meta name="description" content="상태창이 당신의 각성을 판정합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--bg2:#11161f;--ink:#eceff4;--mute:#a3adbd;--line:#26324a;--sys:#5aa9ff;--gold:#e6c46a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse 80% 60% at 50% 0%,#16213a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;min-height:100svh;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(36px,7vh,72px) max(5vw,16px,env(safe-area-inset-left,0px)) 48px}
+.sys{display:inline-block;border:1px solid var(--sys);color:var(--sys);background:#0b0e14a6;padding:6px 12px;font-size:14px;margin-bottom:18px}
+h1{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:clamp(34px,7vw,48px);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px}
+.lead{color:var(--mute);margin:0 0 28px}
+.win{position:relative;border:1px solid #3d6fb8;background:linear-gradient(180deg,rgba(20,34,62,.92),rgba(10,16,28,.94));box-shadow:0 0 0 1px rgba(90,169,255,.12) inset,0 0 40px rgba(60,130,255,.18);padding:22px 20px 20px}
+.win::before,.win::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--sys);border-style:solid}
+.win::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.win::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.wt{font-family:"Nanum Myeongjo",serif;font-weight:800;text-align:center;color:#cfe4ff;font-size:19px;margin:0 0 18px;letter-spacing:.02em}
+label.nm{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.inrow{display:flex;gap:8px;margin-bottom:18px}
+input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:#0b111d;border:1px solid var(--line);padding:12px 14px;outline:none;min-height:48px}
+input:focus{border-color:var(--sys);box-shadow:0 0 0 3px rgba(90,169,255,.2)}
+button{font:inherit;cursor:pointer}
+.go{background:var(--sys);color:#06101f;border:0;font-weight:700;padding:0 20px;min-height:48px;white-space:nowrap}
+.go:hover{background:#7dbcff}
+.go:active{transform:translateY(1px)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 44px;align-items:center;gap:8px;border-top:1px solid rgba(90,169,255,.16);padding-top:8px}
+.row:first-child{border-top:0;padding-top:0}
+.k{color:var(--mute);font-size:15px;white-space:nowrap}
+.v{font-weight:700;font-size:17px;min-height:1.6em}
+.v small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.v.empty{color:#4a5872;font-weight:400}
+.v.spin{color:#7fb6ff;filter:blur(.3px)}
+.re{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--mute);display:grid;place-items:center}
+.re:hover{color:var(--ink);border-color:var(--sys)}
+.re:disabled{opacity:.3;cursor:default}
+.re svg{width:20px;height:20px}
+.out{margin-top:20px}
+.out pre{margin:0;background:#070b13;border:1px dashed #33476b;padding:14px 16px;font:15px/1.75 "Noto Sans KR",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cp{flex:1;min-height:48px;background:transparent;border:1px solid var(--sys);color:var(--sys);font-weight:700}
+.cp:hover{background:rgba(90,169,255,.1)}
+.cp.ok{border-color:#62c27e;color:#62c27e}
+.all{min-height:48px;padding:0 16px;background:transparent;border:1px solid var(--line);color:var(--mute)}
+.all:hover{color:var(--ink);border-color:var(--mute)}
+.note{color:#6f7c93;font-size:14px;margin:22px 0 0;text-align:center}
+.flash{animation:fl .5s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 1px rgba(90,169,255,.5) inset,0 0 70px rgba(90,169,255,.55)}100%{}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+@media(max-width:420px){.row{grid-template-columns:6.2em minmax(0,1fr) 44px}.k{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sys">『각성 조건을 충족했습니다.』</div>
+  <h1>당신은 무엇으로<br>깨어났는가</h1>
+  <p class="lead">이름만 적으세요. 나머지는 상태창이 정합니다. 마음에 안 들면 다시 굴려도 되지만, 탑은 원래 이렇게 공평하지 않습니다.</p>
+
+  <div class="win" id="win">
+    <p class="wt">『 각성자 정보 』</p>
+    <label class="nm" for="name">이름</label>
+    <div class="inrow"><input id="name" maxlength="20" placeholder="이름을 입력하세요" autocomplete="off"><button class="go" id="go">각성</button></div>
+    <div class="rows">
+      <div class="row"><span class="k">🔸나이</span><span class="v empty" id="v-age">—</span><button class="re" data-f="age" aria-label="나이 다시 뽑기" disabled></button></div>
+      <div class="row"><span class="k">🔸각성 전 직업</span><span class="v empty" id="v-pre">—</span><button class="re" data-f="pre" aria-label="각성 전 직업 다시 뽑기" disabled></button></div>
+      <div class="row"><span class="k">🔸직업</span><span class="v empty" id="v-job">—</span><button class="re" data-f="job" aria-label="직업 다시 뽑기" disabled></button></div>
+      <div class="row"><span class="k">🔸스킬</span><span class="v empty" id="v-skill">—</span><button class="re" data-f="skill" aria-label="스킬 다시 뽑기" disabled></button></div>
+    </div>
+    <div class="out" id="out" hidden>
+      <pre id="txt"></pre>
+      <div class="btns"><button class="cp" id="cp">복사하기</button><button class="all" id="all">전부 다시</button></div>
+    </div>
+  </div>
+  <p class="note">복사한 내용을 그대로 롤플 첫 입력에 붙여 넣으면 됩니다.</p>
+</div>
+
+<script>
+{
+const DICE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>';
+document.querySelectorAll('.re').forEach(b=>b.innerHTML=DICE);
+
+const JOBS=['전사','마법사','격투가','궁수','힐러','버퍼','건슬링어'];
+const PRE=['편의점 야간 알바','7년 차 공시생','취업 준비생','휴학 중인 대학생','대학원생','중소기업 대리','대기업 과장','스타트업 개발자','프리랜서 일러스트레이터','웹소설 작가','웹툰 어시스턴트','구독자 300명 유튜버','은퇴한 프로게이머','PC방 사장','택배 기사','배달 라이더','대리운전 기사','택시 기사','시내버스 기사','화물차 기사','이삿짐센터 직원','건설 현장 인부','용접공','전기 기사','목수','타일 기술자','간호사','응급구조사','레지던트 1년 차','약사','수의사','동물원 사육사','소방관','경찰관','교도관','육군 부사관','특전사 출신 경비원','보디가드','사설 경호원','흥신소 직원','기자','방송국 막내 PD','성우 지망생','배우 지망생','아이돌 연습생','모델','헬스 트레이너','필라테스 강사','수영 강사','복싱장 관장','태권도 사범','종합격투기 선수','양궁 동호회 회원','사격 선수 출신','스턴트맨','요리사','중식당 주방장','파티시에','바리스타','바텐더','분식집 사장','치킨집 사장','꽃집 사장','미용사','네일 아티스트','타투이스트','학원 강사','초등학교 교사','도서관 사서','박물관 큐레이터','번역가','통역사','회계사','세무사','변호사','법무사 사무장','은행원','보험 설계사','부동산 중개사','구청 공무원','우체국 집배원','환경미화원','아파트 경비원','장례지도사','무당','절에서 수행 중인 스님','성당 신부','교회 전도사','농부','어부','양봉업자','조향사','피아니스트','버스킹 기타리스트','클럽 DJ','바둑 기사','게임 QA 테스터','화이트 해커','보안 업체 직원','백수'];
+const SKILLS=[
+['섬광 베기','閃光','눈 깜짝할 새 빛처럼 베어낸다'],
+['강철 피부','Iron Skin','짧은 시간 피부가 강철처럼 단단해진다'],
+['도약','跳躍','한 번의 발구름으로 건물 2층 높이까지 뛰어오른다'],
+['파이어볼','Fireball','손바닥만 한 불덩이를 던진다'],
+['빙결','氷結','손에 닿은 물체를 얼려 붙인다'],
+['낙뢰','落雷','하늘에서 가는 번개 한 줄기를 떨어뜨린다'],
+['바람 칼날','Wind Cutter','보이지 않는 바람의 칼날을 날린다'],
+['대지 융기','隆起','발밑의 땅을 솟구치게 한다'],
+['그림자 걸음','Shadow Step','그림자에서 그림자로 짧게 이동한다'],
+['은신','隱身','숨을 참는 동안 존재감이 희미해진다'],
+['독 바르기','Venom Coat','무기에 약한 독을 입힌다'],
+['치유의 손','Healing Hand','손을 얹은 상처를 천천히 아물게 한다'],
+['정화','淨化','독과 저주를 씻어낸다'],
+['보호막','Barrier','몸 주위에 얇은 빛의 막을 두른다'],
+['고양','高揚','주변 아군의 힘을 잠시 끌어올린다'],
+['전투의 함성','War Cry','외침으로 아군의 공포를 몰아낸다'],
+['도발','Taunt','적의 시선을 강제로 자기에게 돌린다'],
+['약점 간파','看破','상대의 약한 곳이 빛나 보인다'],
+['매의 눈','Hawk Eye','먼 곳을 망원경처럼 당겨 본다'],
+['연사','連射','짧은 시간 공격 속도가 크게 오른다'],
+['관통탄','Piercing Shot','방어를 꿰뚫는 한 발을 쏜다'],
+['도탄','跳彈','쏜 탄환이 벽에 튕겨 꺾여 날아간다'],
+['폭발 화살','Blast Arrow','맞은 자리에서 터지는 화살'],
+['철권','鐵拳','주먹 하나에 온 힘을 실어 내지른다'],
+['회선각','回旋脚','몸을 돌려 주변을 한꺼번에 걷어찬다'],
+['기공파','氣功波','손바닥에서 기를 뭉쳐 쏘아 보낸다'],
+['카운터','Counter','받아낸 공격을 그대로 되돌려준다'],
+['질풍','疾風','잠시 달리는 속도가 두 배가 된다'],
+['분신','分身','진짜와 구분 안 되는 분신 하나를 만든다'],
+['환각','幻覺','상대에게 짧은 환영을 보여준다'],
+['염동력','念動力','손대지 않고 가벼운 물건을 움직인다'],
+['순간 이동','Blink','눈에 보이는 곳으로 단 한 번 순간 이동한다'],
+['시간 감속','Slow','자기 주변의 시간을 아주 잠깐 늦춘다'],
+['3초 예지','豫知','3초 뒤에 일어날 일이 흐릿하게 보인다'],
+['위험 감지','Danger Sense','목숨이 위태로우면 뒷목이 서늘해진다'],
+['소환: 늑대','召喚','충성스러운 늑대 한 마리를 불러낸다'],
+['소환: 박쥐 떼','Summon Bats','작은 박쥐 떼를 불러 시야를 가린다'],
+['사령','死靈','갓 죽은 몬스터를 잠시 일으켜 부린다'],
+['피의 계약','Blood Pact','피를 대가로 일시적인 힘을 얻는다'],
+['흡혈','吸血','벤 만큼 체력을 조금 회복한다'],
+['광폭화','Berserk','이성을 깎는 대신 힘이 폭발한다'],
+['불굴','不屈','쓰러질 공격을 한 번 버텨낸다'],
+['재생','Regeneration','가만히 있으면 상처가 빠르게 아문다'],
+['마력 흡수','Mana Drain','상대의 마력을 조금씩 빨아들인다'],
+['마나 폭주','Overload','남은 마력을 한 번에 터뜨린다'],
+['결계','結界','작은 공간을 막으로 둘러 출입을 막는다'],
+['함정 설치','Trap','밟으면 발이 묶이는 덫을 깐다'],
+['사슬 구속','Chain Bind','빛의 사슬로 상대를 묶는다'],
+['중력 조작','重力','좁은 범위의 무게를 무겁게 만든다'],
+['자성','Magnetism','쇠붙이를 끌어당기거나 밀어낸다'],
+['연기 장막','Smoke Screen','주변을 짙은 연기로 덮는다'],
+['섬광탄','Flash','강한 빛으로 주변을 눈멀게 한다'],
+['음파','音波','목소리를 충격파로 바꿔 내지른다'],
+['노래하는 자','Siren Song','노래로 듣는 이의 경계심을 낮춘다'],
+['동물과 대화','Beast Speech','동물의 말을 알아듣는다. 고양이는 대체로 무례하다'],
+['식물 조종','Verdant','풀과 덩굴을 자라게 해 휘감는다'],
+['물 다루기','Hydro','가까운 물을 원하는 모양으로 빚는다'],
+['열 감지','Thermal Sight','온도로 사물과 생물을 본다'],
+['냄새 추적','追跡','한 번 맡은 냄새를 끝까지 따라간다'],
+['감정','鑑定','물건의 이름과 대략적인 가치를 안다'],
+['아공간 주머니','Pocket','작은 가방만 한 아공간에 물건을 넣는다'],
+['수리','修理','부서진 장비를 손으로 쓸어 복구한다'],
+['무기 창조','Arsenal','마력으로 단순한 무기 하나를 빚어낸다'],
+['검기','劍氣','칼날에 마력을 둘러 베는 거리를 늘린다'],
+['창술: 관통','Lance','일직선으로 꿰뚫는 찌르기'],
+['방패 돌진','Shield Bash','방패째로 몸을 날려 들이받는다'],
+['철벽','鐵壁','제자리에서 움직이지 않는 동안 거의 다치지 않는다'],
+['저주','呪','상대의 운을 잠시 나쁘게 만든다'],
+['행운','Lucky','다음 한 번의 판정이 조금 유리해진다'],
+['도박사의 동전','Coin Flip','동전을 던져 앞면이면 강해지고 뒷면이면 약해진다'],
+['거짓말 탐지','Lie Detect','상대가 거짓말을 하면 귀가 간지럽다'],
+['마음 읽기','讀心','눈을 마주친 상대의 감정이 어렴풋이 느껴진다'],
+['매혹','Charm','잠시 상대가 나를 해치기 싫어진다'],
+['수면','Sleep','가까운 상대를 꾸벅 졸게 만든다'],
+['투명화','Invisibility','10초 동안 몸이 보이지 않는다. 옷은 보인다'],
+['거대화','巨大化','잠시 몸집이 1.5배로 커진다'],
+['축소','Shrink','몸을 고양이만 하게 줄인다'],
+['벽 타기','Wall Walk','벽과 천장을 걸어 다닌다'],
+['수중 호흡','Aqua Lung','물속에서도 숨을 쉰다'],
+['빛의 날개','Wings','등에 빛의 날개가 돋아 잠시 활공한다'],
+['폭탄 제조','Bomber','손에 쥔 물건을 작은 폭탄으로 바꾼다'],
+['연금','鍊金','돌멩이를 다른 광물로 바꾼다. 아주 조금만'],
+['요리 버프','Feast','직접 만든 음식을 먹은 사람이 강해진다'],
+['수면 회복','Deep Sleep','자는 동안 남들의 세 배로 회복한다'],
+['기척 지우기','無音','발소리와 숨소리가 사라진다'],
+['반사','Reflect','날아오는 투사체를 되받아친다'],
+['인형술','Puppet','실로 묶은 물체를 마음대로 움직인다'],
+['복제','Copycat','방금 본 스킬 하나를 한 번만 흉내 낸다']
+];
+const st={name:'',age:null,pre:null,job:null,skill:null};
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const roll={
+  age:()=>20+Math.floor(Math.random()*30),
+  pre:()=>R(PRE),
+  job:()=>R(JOBS),
+  skill:()=>R(SKILLS)
+};
+const el=id=>document.getElementById(id);
+const fmt={
+  age:v=>`${v}세`,
+  pre:v=>v,
+  job:v=>v,
+  skill:v=>`${v[0]} (${v[1]})`
+};
+const render=(f,spin)=>{
+  const v=el('v-'+f);v.classList.remove('empty');v.classList.toggle('spin',!!spin);
+  v.textContent='';
+  if(f==='skill'&&st.skill){v.append(document.createTextNode(fmt.skill(st.skill)));const s=document.createElement('small');s.textContent=st.skill[2];v.append(s);}
+  else v.textContent=fmt[f](st[f]);
+};
+const text=()=>`🔸이름: ${st.name}\n🔸나이: ${fmt.age(st.age)}\n🔸각성 전 직업: ${st.pre}\n🔸직업: ${st.job}\n🔸스킬: ${fmt.skill(st.skill)} - ${st.skill[2]}`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const spinField=(f,ms)=>new Promise(res=>{
+  if(reduce){st[f]=roll[f]();render(f);return res();}
+  const t0=performance.now();
+  const tick=()=>{st[f]=roll[f]();render(f,true);
+    if(performance.now()-t0<ms) setTimeout(tick,55); else {st[f]=roll[f]();render(f);res();}};
+  tick();
+});
+const show=()=>{el('txt').textContent=text();el('out').hidden=false;document.querySelectorAll('.re').forEach(b=>b.disabled=false);};
+let busy=false;
+const awaken=async(fields)=>{
+  if(busy)return;
+  const n=el('name').value.trim();
+  if(!n){el('name').focus();el('name').placeholder='이름을 먼저 입력하세요';return;}
+  busy=true;st.name=n;
+  await Promise.all(fields.map((f,i)=>spinField(f,500+i*260)));
+  const w=el('win');w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');
+  show();busy=false;
+};
+el('go').addEventListener('click',()=>awaken(['age','pre','job','skill']));
+el('all').addEventListener('click',()=>awaken(['age','pre','job','skill']));
+el('name').addEventListener('keydown',e=>{if(e.key==='Enter')awaken(['age','pre','job','skill']);});
+el('name').addEventListener('input',()=>{if(!el('out').hidden){st.name=el('name').value.trim();el('txt').textContent=text();}});
+document.querySelectorAll('.re').forEach(b=>b.addEventListener('click',()=>awaken([b.dataset.f])));
+el('cp').addEventListener('click',async()=>{
+  const t=text();let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true;}catch(e){
+    const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{ok=document.execCommand('copy');}catch(_){}ta.remove();}
+  const b=el('cp');b.textContent=ok?'복사됐어요':'길게 눌러 직접 복사해 주세요';b.classList.toggle('ok',ok);
+  setTimeout(()=>{b.textContent='복사하기';b.classList.remove('ok');},1600);
+});
+}
+</script>
+</body>
+</html>
